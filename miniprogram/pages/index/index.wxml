@@ -1,0 +1,39 @@
+<!-- pages/index/index.wxml -->
+<view class="stats-container">
+  <view class="stats-header">
+    <text class="stats-title">任务统计</text>
+  </view>
+
+  <!-- 概览卡片 -->
+  <view class="overview-cards">
+    <view class="overview-card">
+      <text class="overview-num">{{stats.totalTasks}}</text>
+      <text class="overview-label">总任务</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-num green">{{stats.completedTasks}}</text>
+      <text class="overview-label">已完成</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-num green">{{stats.totalPoints}}</text>
+      <text class="overview-label">总积分</text>
+    </view>
+    <view class="overview-card">
+      <text class="overview-num orange">第{{stats.rank}}名</text>
+      <text class="overview-label">家庭排名</text>
+    </view>
+  </view>
+
+  <!-- 本周任务柱状图 -->
+  <view class="chart-section">
+    <text class="section-title">本周完成情况</text>
+    <view class="bar-chart">
+      <view class="bar-item" wx:for="{{weekData}}" wx:key="day">
+        <view class="bar-track">
+          <view class="bar-fill" style="height: {{item.value * 10}}">%</view>
+        </view>
+        <text class="bar-label">{{item.day}}</text>
+      </view>
+    </view>
+  </view>
+</view>

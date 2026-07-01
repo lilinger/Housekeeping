@@ -1,0 +1,53 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/message/index",
+    "pages/index/index",
+    "pages/my/index"
+  ],
+  "window": {
+    "backgroundColor": "#f0f7f0",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4caf50",
+    "navigationBarTitleText": "家务派",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "textColor": "#999999",
+    "selectedColor": "#4caf50",
+    "backgroundColor": "#ffffff",
+
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      },
+      {
+        "pagePath": "pages/message/index",
+        "text": "任务池",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      },
+      {
+        "pagePath": "pages/index/index",
+        "text": "统计",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      },
+      {
+        "pagePath": "pages/my/index",
+        "text": "我的",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      }
+    ]
+  },
+  "resolveAlias": {
+    "~/*": "/*"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

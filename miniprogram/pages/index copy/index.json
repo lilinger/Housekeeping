@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "家务派",
+  "usingComponents": {
+    "cloud-tip-modal": "/components/cloudTipModal/index"
+  }
+}

@@ -1,0 +1,82 @@
+<!-- pages/home/index.wxml -->
+<wxs src="../../utils/maps.wxs" module="maps" />
+<view class="home-container">
+
+  <!-- 顶部用户信息栏 -->
+  <view class="home-header">
+    <view class="header-left">
+      <image class="avatar" src="{{userInfo.avatarUrl || '../../images/icons/avatar.png'}}" mode="aspectFill"></image>
+      <view class="header-info">
+        <text class="username">{{userInfo.nickName || '未登录'}}</text>
+        <text class="user-points">我的积分：{{realtimeInfo.myPoints}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Banner 轮播 -->
+  <view class="banner-section">
+    <swiper class="banner-swiper" indicator-dots="{{true}}" indicator-color="rgba(255,255,255,0.5)"
+      indicator-active-color="#ffffff" autoplay="{{true}}" interval="4000" circular="{{true}}"
+      current="{{currentBanner}}" bindchange="onBannerChange">
+      <swiper-item wx:for="{{bannerList}}" wx:key="id">
+        <view class="banner-item banner-bg-{{index % 3}}">
+          <view class="banner-tag">{{item.type}}</view>
+          <text class="banner-title">{{item.title}}</text>
+        </view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 实时信息 -->
+  <view class="realtime-section">
+    <view class="section-title">实时概览</view>
+    <view class="realtime-cards">
+      <view class="realtime-card">
+        <text class="realtime-num">{{realtimeInfo.todayTasks}}</text>
+        <text class="realtime-label">今日任务</text>
+      </view>
+      <view class="realtime-card">
+        <text class="realtime-num green">{{realtimeInfo.completedTasks}}</text>
+        <text class="realtime-label">已完成</text>
+      </view>
+      <view class="realtime-card">
+        <text class="realtime-num orange">{{realtimeInfo.pendingTasks}}</text>
+        <text class="realtime-label">待领取</text>
+      </view>
+      <view class="realtime-card">
+        <text class="realtime-num green">{{realtimeInfo.myPoints}}</text>
+        <text class="realtime-label">我的积分</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="task-section">
+    <view class="section-header">
+      <text class="section-title">任务列表</text>
+      <text class="section-more">查看全部 ></text>
+    </view>
+    <view class="task-list">
+      <view class="task-card" wx:for="{{taskList}}" wx:key="id" data-task="{{item}}" bindtap="onTaskTap">
+        <view class="task-left">
+          <view class="task-priority priority-{{maps.priorityClass(item.priority)}}"></view>
+          <view class="task-info">
+            <text class="task-name">{{item.name}}</text>
+            <text class="task-assignee">{{item.assignee}}</text>
+          </view>
+        </view>
+        <view class="task-right">
+          <text class="task-points">+{{item.points}}</text>
+          <view class="task-status status-{{maps.statusClass(item.status)}}">{{item.status}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 左下角悬浮圆形抽取任务按钮 -->
+  <view class="float-draw-btn {{isRotating ? 'rotating' : ''}}" bindtap="onDrawTask">
+    <text class="draw-icon">抽</text>
+    <text class="draw-text">取任务</text>
+  </view>
+
+</view>

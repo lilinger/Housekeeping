@@ -1,0 +1,63 @@
+<!-- pages/message/index.wxml -->
+<wxs src="../../utils/maps.wxs" module="maps" />
+<view class="pool-container">
+
+  <!-- 顶部标题 -->
+  <view class="pool-header">
+    <text class="pool-title">任务池</text>
+    <text class="pool-count">共 {{filteredPool.length}} 个任务</text>
+  </view>
+
+  <!-- 分类筛选 -->
+  <view class="category-tabs">
+    <view class="category-tab {{currentCategory === item ? 'active' : ''}}"
+      wx:for="{{categories}}" wx:key="*this"
+      data-category="{{item}}" bindtap="onCategoryTap">
+      {{item}}
+    </view>
+  </view>
+
+  <!-- 任务列表 -->
+  <view class="pool-list" wx:if="{{!loading && filteredPool.length > 0}}">
+    <view class="pool-card" wx:for="{{filteredPool}}" wx:key="_id">
+      <view class="card-top" data-task="{{item}}" bindtap="onTaskDetail">
+        <view class="card-top-left">
+          <view class="priority-dot priority-{{maps.priorityClass(item.priority)}}"></view>
+          <view class="card-info">
+            <text class="card-name">{{item.name}}</text>
+            <view class="card-meta">
+              <text class="card-category">{{item.category || '日常'}}</text>
+              <text class="card-assignee">{{item.assignee || '无人领取'}}</text>
+            </view>
+          </view>
+        </view>
+        <view class="card-points">
+          <text class="points-num">+{{item.points}}</text>
+          <text class="points-label">积分</text>
+        </view>
+      </view>
+      <view class="card-bottom">
+        <view class="card-status status-{{maps.statusClass(item.status)}}">{{item.status}}</view>
+        <view class="card-action" wx:if="{{item.status === '待领取'}}"
+          data-task="{{item}}" bindtap="onClaimTask">
+          领取任务
+        </view>
+        <view class="card-action disabled" wx:else>进行中</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading-box" wx:if="{{loading}}">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-box" wx:if="{{!loading && filteredPool.length === 0}}">
+    <text class="empty-icon">📭</text>
+    <text class="empty-text">暂无{{currentCategory === '全部' ? '' : currentCategory}}任务</text>
+    <text class="empty-hint">下拉刷新试试</text>
+  </view>
+
+</view>

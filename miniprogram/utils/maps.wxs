@@ -1,0 +1,19 @@
+// WXS 工具：中文值到英文类名映射
+function priorityClass(val) {
+  if (val === '高') return 'high';
+  if (val === '中') return 'medium';
+  if (val === '低') return 'low';
+  return val || '';
+}
+
+function statusClass(val) {
+  if (val === '进行中') return 'ongoing';
+  if (val === '待领取') return 'pending';
+  if (val === '已完成') return 'done';
+  return val || '';
+}
+
+module.exports = {
+  priorityClass: priorityClass,
+  statusClass: statusClass,
+};

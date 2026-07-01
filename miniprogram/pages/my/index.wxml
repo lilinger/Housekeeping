@@ -1,0 +1,106 @@
+<!-- pages/my/index.wxml -->
+<wxs src="../../utils/maps.wxs" module="maps" />
+<view class="my-container">
+
+  <!-- 顶部个人信息 -->
+  <view class="my-header">
+    <image class="my-avatar" src="{{userInfo.avatarUrl || '../../images/icons/avatar.png'}}"
+      mode="aspectFill" bindtap="onAvatarTap"></image>
+    <view class="my-info">
+      <text class="my-name">{{userInfo.nickName || '点击设置昵称'}}</text>
+      <view class="my-tags">
+        <view class="tag rank-tag" wx:if="{{userStats.rank > 0}}">
+          <text>排名 #{{userStats.rank}}</text>
+        </view>
+        <view class="tag points-tag">
+          <text>{{userStats.points}} 积分</text>
+        </view>
+      </view>
+    </view>
+    <view class="edit-btn" bindtap="onAvatarTap">
+      <text>编辑</text>
+    </view>
+  </view>
+
+  <!-- 统计卡片 -->
+  <view class="stats-section">
+    <view class="stats-card">
+      <text class="stats-num green">{{userStats.completedTasks}}</text>
+      <text class="stats-label">已完成</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-card">
+      <text class="stats-num">{{userStats.totalTasks}}</text>
+      <text class="stats-label">总任务</text>
+    </view>
+    <view class="stats-divider"></view>
+    <view class="stats-card">
+      <text class="stats-num orange">{{userStats.points}}</text>
+      <text class="stats-label">总积分</text>
+    </view>
+  </view>
+
+  <!-- 我的进行中任务 -->
+  <view class="section" wx:if="{{myTasks.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">进行中的任务</text>
+      <text class="section-count">{{myTasks.length}}个</text>
+    </view>
+    <view class="my-task-list">
+      <view class="my-task-card" wx:for="{{myTasks}}" wx:key="_id">
+        <view class="task-main">
+          <view class="task-left-info">
+            <view class="priority-dot priority-{{maps.priorityClass(item.priority)}}"></view>
+            <view class="task-text">
+              <text class="task-name">{{item.name}}</text>
+              <text class="task-pts">+{{item.points}}积分</text>
+            </view>
+          </view>
+          <view class="complete-btn" data-task="{{item}}" bindtap="onCompleteTask">
+            完成
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 无任务提示 -->
+  <view class="empty-tasks" wx:if="{{myTasks.length === 0}}">
+    <text class="empty-icon">🎯</text>
+    <text class="empty-text">还没有进行中的任务</text>
+    <text class="empty-hint">去任务池领取任务吧</text>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="section">
+    <view class="section-header">
+      <text class="section-title">功能</text>
+    </view>
+    <view class="menu-list">
+      <view class="menu-card" wx:for="{{menuList}}" wx:key="key"
+        data-key="{{item.key}}" bindtap="onMenuTap">
+        <view class="menu-left">
+          <text class="menu-icon">{{item.icon}}</text>
+          <view class="menu-info">
+            <text class="menu-title">{{item.title}}</text>
+            <text class="menu-desc">{{item.desc}}</text>
+          </view>
+        </view>
+        <text class="menu-arrow">></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 编辑昵称弹窗 -->
+  <view class="modal-mask" wx:if="{{editModalVisible}}" bindtap="hideEditModal"></view>
+  <view class="modal-content" wx:if="{{editModalVisible}}">
+    <text class="modal-title">编辑昵称</text>
+    <input class="modal-input" value="{{editNickName}}" placeholder="请输入昵称"
+      bindinput="onNickNameInput" focus="{{editModalVisible}}" />
+    <view class="modal-btns">
+      <view class="modal-btn cancel" bindtap="hideEditModal">取消</view>
+      <view class="modal-btn confirm" bindtap="onSaveNickName">保存</view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,105 @@
+/* pages/message/index.wxss */
+page { background: #f0f7f0; }
+
+.pool-container { padding: 24rpx; padding-bottom: 40rpx; }
+
+.pool-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 24rpx;
+}
+.pool-title { font-size: 36rpx; font-weight: 600; color: #2e7d32; }
+.pool-count { font-size: 24rpx; color: #999; }
+
+/* 分类筛选 */
+.category-tabs {
+  display: flex; gap: 16rpx; margin-bottom: 24rpx;
+  overflow-x: auto; white-space: nowrap;
+}
+.category-tab {
+  padding: 10rpx 28rpx; border-radius: 28rpx;
+  font-size: 26rpx; color: #666; background: #fff;
+  border: 2rpx solid #e0e0e0; flex-shrink: 0;
+}
+.category-tab.active {
+  background: #4caf50; color: #fff; border-color: #4caf50;
+}
+
+/* 任务列表 */
+.pool-list { display: flex; flex-direction: column; gap: 16rpx; }
+
+.pool-card {
+  background: #fff; border-radius: 16rpx;
+  padding: 24rpx 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(76, 175, 80, 0.06);
+}
+
+.card-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-bottom: 20rpx; border-bottom: 1rpx solid #f0f0f0;
+}
+.card-top-left { display: flex; align-items: center; flex: 1; }
+
+.priority-dot {
+  width: 14rpx; height: 14rpx; border-radius: 50%;
+  margin-right: 16rpx; flex-shrink: 0;
+}
+.priority-high { background: #f44336; }
+.priority-medium { background: #ff9800; }
+.priority-low { background: #4caf50; }
+
+.card-info { display: flex; flex-direction: column; }
+.card-name { font-size: 28rpx; font-weight: 500; color: #333; }
+
+.card-meta { display: flex; align-items: center; gap: 12rpx; margin-top: 8rpx; }
+.card-category {
+  background: #e8f5e9; color: #4caf50; font-size: 20rpx;
+  padding: 2rpx 12rpx; border-radius: 6rpx;
+}
+.card-assignee { font-size: 22rpx; color: #999; }
+
+.card-points { display: flex; flex-direction: column; align-items: center; }
+.points-num { font-size: 32rpx; font-weight: 700; color: #4caf50; }
+.points-label { font-size: 20rpx; color: #999; margin-top: 2rpx; }
+
+/* 底部操作 */
+.card-bottom {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 20rpx;
+}
+
+.card-status {
+  font-size: 22rpx; padding: 4rpx 16rpx; border-radius: 20rpx;
+}
+.status-pending { background: #fff3e0; color: #ff9800; }
+.status-ongoing { background: #e8f5e9; color: #4caf50; }
+
+.card-action {
+  background: #4caf50; color: #fff; font-size: 24rpx;
+  padding: 10rpx 28rpx; border-radius: 28rpx;
+}
+.card-action:active { background: #388e3c; }
+.card-action.disabled {
+  background: #e0e0e0; color: #999;
+}
+
+/* 加载中 */
+.loading-box {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 120rpx;
+}
+.loading-spinner {
+  width: 60rpx; height: 60rpx;
+  border: 6rpx solid #e8f5e9; border-top-color: #4caf50;
+  border-radius: 50%; animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 26rpx; color: #999; margin-top: 20rpx; }
+
+/* 空状态 */
+.empty-box {
+  display: flex; flex-direction: column; align-items: center;
+  padding-top: 160rpx;
+}
+.empty-icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.empty-text { font-size: 30rpx; color: #666; }
+.empty-hint { font-size: 24rpx; color: #999; margin-top: 12rpx; }

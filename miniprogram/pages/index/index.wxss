@@ -1,0 +1,41 @@
+/* pages/index/index.wxss */
+page { background: #f0f7f0; }
+
+.stats-container { padding: 24rpx; }
+
+.stats-header { margin-bottom: 24rpx; }
+.stats-title { font-size: 36rpx; font-weight: 600; color: #2e7d32; }
+
+.overview-cards {
+  display: flex; justify-content: space-between; gap: 12rpx;
+  margin-bottom: 32rpx;
+}
+
+.overview-card {
+  flex: 1; background: #fff; border-radius: 16rpx;
+  padding: 24rpx 0; display: flex; flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2rpx 12rpx rgba(76, 175, 80, 0.06);
+}
+
+.overview-num { font-size: 34rpx; font-weight: 700; color: #333; }
+.overview-num.green { color: #4caf50; }
+.overview-num.orange { color: #ff9800; }
+.overview-label { font-size: 22rpx; color: #999; margin-top: 8rpx; }
+
+.chart-section { background: #fff; border-radius: 16rpx; padding: 28rpx; box-shadow: 0 2rpx 12rpx rgba(76, 175, 80, 0.06); }
+.section-title { font-size: 28rpx; font-weight: 500; color: #2e7d32; margin-bottom: 24rpx; }
+
+.bar-chart { display: flex; justify-content: space-between; align-items: flex-end; height: 300rpx; }
+
+.bar-item { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.bar-track { width: 40rpx; height: 240rpx; background: #e8f5e9; border-radius: 20rpx; position: relative; overflow: hidden; }
+
+.bar-fill {
+  position: absolute; bottom: 0; width: 100%;
+  background: linear-gradient(to top, #4caf50, #81c784);
+  border-radius: 20rpx; transition: height 0.3s;
+  min-height: 10%;
+}
+
+.bar-label { font-size: 20rpx; color: #999; margin-top: 12rpx; }
